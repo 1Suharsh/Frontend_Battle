@@ -30,25 +30,62 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
 
 # vercel
 .vercel
 
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 local-*
-.claude
-.z-ai-config
+
+# --- Project-specific (not needed for landing page deployment) ---
+
+# Logs
 *.log
 dev.log
 dev.out.log
+server.log
+
+# Internal tooling
+.zscripts/
+Caddyfile
+.claude
+.z-ai-config
+tool-results/
+skills/
+
+# Source assets (already inlined in components)
+upload/
+
+# Database (not used by landing page)
+db/
+prisma/
+
+# Examples
+examples/
+
+# Unused shadcn/ui components (landing page is built from scratch)
+src/components/ui/
+
+# Unused hooks
+src/hooks/use-toast.ts
+src/hooks/use-mobile.ts
+
+# Unused libs
+src/lib/
+
+# Unused API route
+src/app/api/
+
+# Unused config
+components.json
+
+# Download artifacts
+download/
+
+# Test/prompt files
 test
 prompt
-
-server.log
-# Skills directory
-/skills/
