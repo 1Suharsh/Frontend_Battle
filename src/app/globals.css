@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Custom Theme — Driven entirely by the provided color palette
+   ============================================================ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Provided palette tokens */
+  --color-oceanic-noir: #172B36;
+  --color-nocturnal-expedition: #114C5A;
+  --color-arctic-powder: #F1F6F4;
+  --color-mystic-mint: #D9E8E2;
+  --color-forsythia: #FFC801;
+  --color-deep-saffron: #FF9932;
+
+  /* Semantic aliases */
+  --color-surface: #1a3240;
+  --color-surface-hover: #1f3b4a;
+  --color-border-subtle: rgba(217, 232, 226, 0.1);
+  --color-border-hover: rgba(255, 200, 1, 0.3);
+  --color-text-muted: #8faab3;
+}
+
+/* ============================================================
+   Base styles — Dark mode only
+   ============================================================ */
+
+:root {
+  --background: #0d1f28;
+  --foreground: #F1F6F4;
+  --radius: 0.75rem;
+}
+
+/* ============================================================
+   Base layer
+   ============================================================ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    margin: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #FFC80133;
+    color: #F1F6F4;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0d1f28;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #114C5A;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FFC80155;
+  }
+}
+
+/* ============================================================
+   Utility classes
+   ============================================================ */
+
+@layer utilities {
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #FFC801 0%, #FF9932 50%, #FFC801 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 6s ease-in-out infinite;
+  }
+
+  /* Gradient border on hover (bento cards) */
+  .gradient-border {
+    position: relative;
+    background: #1a3240;
+    border-radius: var(--radius);
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 200, 1, 0.2), rgba(17, 76, 90, 0.4));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: background 300ms ease-in-out;
+    pointer-events: none;
+  }
+  .gradient-border:hover::before {
+    background: linear-gradient(135deg, rgba(255, 200, 1, 0.5), rgba(255, 153, 50, 0.4));
+  }
+
+  /* Glow on hover */
+  .hover-glow {
+    transition: box-shadow 300ms ease-in-out, transform 300ms ease-in-out;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 40px rgba(255, 200, 1, 0.08), 0 8px 32px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Icon float on card hover */
+  .icon-float {
+    transition: transform 200ms ease-out;
+  }
+  .group:hover .icon-float {
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  /* Grid overlay (hero) */
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(217, 232, 226, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(217, 232, 226, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Section divider */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(17, 76, 90, 0.4), transparent);
+  }
+
+  /* Navbar blur */
+  .navbar-blur {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  /* Accordion transition */
+  .accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 350ms ease-in-out;
+  }
+  .accordion-content[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+  .accordion-content > div {
+    overflow: hidden;
+  }
+
+  /* Feature card active state */
+  .feature-card-active {
+    border-color: rgba(255, 200, 1, 0.4) !important;
+    box-shadow: 0 0 40px rgba(255, 200, 1, 0.06), 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Pricing card highlighted */
+  .pricing-highlighted {
+    background: linear-gradient(135deg, #1a3240 0%, #114C5A33 100%);
+    border: 1px solid rgba(255, 200, 1, 0.25);
+  }
+
+  /* CTA button gradient */
+  .btn-gradient {
+    background: linear-gradient(135deg, #FFC801 0%, #FF9932 100%);
+    color: #172B36;
+    font-weight: 600;
+    transition: opacity 150ms ease-out, transform 150ms ease-out;
+  }
+  .btn-gradient:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .btn-gradient:active {
+    transform: translateY(0);
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    border: 1px solid rgba(217, 232, 226, 0.2);
+    color: #F1F6F4;
+    transition: border-color 200ms ease-out, background-color 200ms ease-out;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(255, 200, 1, 0.4);
+    background-color: rgba(255, 200, 1, 0.05);
+  }
+
+  /* Dashboard mockup glow */
+  .dashboard-glow {
+    box-shadow:
+      0 0 80px rgba(255, 200, 1, 0.06),
+      0 0 160px rgba(17, 76, 90, 0.15),
+      0 25px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Floating blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Parallax container */
+  .parallax-container {
+    perspective: 1000px;
+  }
+  .parallax-layer {
+    transition: transform 150ms ease-out;
+    will-change: transform;
+  }
+
+  /* Testimonial card */
+  .testimonial-card {
+    background: #1a3240;
+    border: 1px solid rgba(217, 232, 226, 0.06);
+    border-radius: var(--radius);
+    transition: border-color 300ms ease-in-out, transform 300ms ease-in-out;
+  }
+  .testimonial-card:hover {
+    border-color: rgba(255, 200, 1, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* Logo ticker */
+  .logo-ticker {
+    display: flex;
+    animation: ticker 30s linear infinite;
+  }
+  .logo-ticker > * {
+    flex-shrink: 0;
+  }
+
+  /* Workflow step connector line */
+  .step-connector {
+    position: relative;
+  }
+  .step-connector::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -1.5rem;
+    width: 1.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, #FFC80155, transparent);
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    outline: 2px solid #FFC801;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% center; }
+  50%  { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-20px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%      { transform: translateY(-12px) scale(1.02); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.7; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .logo-ticker {
+    animation: none;
+  }
+  .gradient-text {
+    animation: none;
+  }
+}
